@@ -43,29 +43,44 @@ friends and family can claim a meal or an errand.
 
 All taken from a local copy running made-up demo data.
 
-| Home | Insights |
+**Getting started:** the welcome page, logging in, and the setup page every new family fills in before Home.
+
+| Welcome | Log in | Set up your baby |
+|---|---|---|
+| ![Welcome page with the live family feed](docs/images/welcome.webp) | ![Log in and register](docs/images/login.webp) | ![Setup: name, birth date, gender, first weight and height](docs/images/setup.webp) |
+
+**Every day:**
+
+| Home | Voice assistant |
 |---|---|
-| ![Home with the tracker tiles](docs/images/home.webp) | ![Insights: feeds, amounts and sleep per day](docs/images/insights.webp) |
-| **Vaccines** (overdue dose, closed rotavirus window) | **Growth** (WHO percentile bands) |
-| ![Vaccine timeline](docs/images/vaccines.webp) | ![Growth charts](docs/images/growth.webp) |
-| **Check-in result** | **Check-in result with item 10 answered** |
-| ![Wellbeing result](docs/images/wellbeing-result.webp) | ![Support-first result](docs/images/wellbeing-item10.webp) |
-| **Appointments** | **Help board** |
-| ![Appointments with a visit checklist](docs/images/appointments.webp) | ![Help board](docs/images/help-board.webp) |
-| **Provider alerts** | |
-| ![Provider alerts feed](docs/images/alerts.webp) | |
+| ![Home with the greeting and tracker tiles](docs/images/home.webp) | ![Saying "120 ml bottle" logs a feed, with Undo](docs/images/voice.webp) |
+| **Log** | **Insights** (further down the same page) |
+| ![Quick log for a bottle feed](docs/images/log.webp) | ![Insights: averages and feeds per day](docs/images/insights.webp) |
+| **Vaccines** (overdue doses, closed windows) | **Growth** (WHO percentile bands) |
+| ![Vaccine timeline](docs/images/vaccines.webp) | ![Weight and length on the WHO growth curves](docs/images/growth.webp) |
+| **Appointments** (visit-prep checklist) | **Help board** |
+| ![Booked visit with questions to ask](docs/images/appointments.webp) | ![Help board with open requests](docs/images/help-board.webp) |
+
+**Wellbeing and provider alerts:**
+
+| Check-in result | Item 10 answered: support first | Provider alerts |
+|---|---|---|
+| ![Wellbeing result](docs/images/wellbeing-result.webp) | ![Support-first result with crisis lines](docs/images/wellbeing-item10.webp) | ![Provider alerts feed](docs/images/alerts.webp) |
 
 On a phone the app switches to a bottom tab bar:
 
-| Home | Quick log | History |
-|---|---|---|
-| <img src="docs/images/phone-home.webp" alt="Home on a phone with the bottom bar" width="240"> | <img src="docs/images/phone-log.webp" alt="Quick log for a feed" width="240"> | <img src="docs/images/phone-history.webp" alt="History grouped by day" width="240"> |
+| Home | Log | History | Setup |
+|---|---|---|---|
+| <img src="docs/images/phone-home.webp" alt="Home on a phone with the bottom bar" width="200"> | <img src="docs/images/phone-log.webp" alt="Quick log for a feed" width="200"> | <img src="docs/images/phone-history.webp" alt="History grouped by day" width="200"> | <img src="docs/images/phone-setup.webp" alt="Setup on a phone" width="200"> |
 
 ## Features
 
 - **Families.** Sign up and start a family, or join one with its invite
   code. Everyone in a family shares the same children, tracker and help
   board; other families' data is never visible.
+- **Setup.** A new family enters the baby's name, birth date, gender and
+  an optional first weight and height before reaching Home. Gender picks
+  the right WHO growth chart.
 - **Vaccine timeline** from the CDC child schedule (July 2, 2025 version).
   Doses are due at the *recommended* age, never before the minimum.
   Doses past a hard age limit (for example rotavirus dose 1 after 15
@@ -82,8 +97,14 @@ On a phone the app switches to a bottom tab bar:
   - Every change reaches the other caregivers' open screens at once, with
     who logged it.
   - **History** groups entries by day, with filters, edit and delete.
-  - **Insights** charts feeds, amounts and sleep per day over 7 or 30
-    days. Today is marked "so far" and left out of the averages.
+  - **Insights** sit under the log form on the same page and chart
+    feeds, amounts and sleep per day over 7 or 30 days. Today is marked
+    "so far" and left out of the averages.
+  - **Voice assistant.** Tap the mic and say "120 ml bottle", "wet
+    diaper", "she fell asleep" or "open vaccines". It logs or opens the
+    page, reads the result back, and every entry can be undone. Speech
+    is turned into text by the browser (Web Speech API); there's a typed
+    box for browsers without it.
   - A printable **pediatrician summary** of the last 7 days.
   - Numbers only: it never judges an amount.
 - **Appointments.** Providers publish slots; booking is race-safe and
@@ -229,7 +250,7 @@ as a new account that joins the demo family with the invite code from Home,
 and log a feed in either.
 
 Below 768 px wide the app uses a bottom tab bar (Home, Log, History,
-Insights, More); wider screens get top tabs.
+Vaccines, More); wider screens get top tabs.
 
 ## Deploying
 
