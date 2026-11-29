@@ -10,6 +10,7 @@ import { ChickWalker, Nest } from "../ui/illustrations/ChickWalker";
 import { useMagnetic, useReducedMotion } from "./motion";
 import { BookingVisual, GrowthVisual, HelpVisual, TrackerVisual, VaccineVisual, WellbeingVisual } from "./StationVisuals";
 import { Eyebrow, Words, revealDelay } from "./Words";
+import { WELLBEING_ENABLED } from "@/lib/features";
 
 type Feature = {
   id: string;
@@ -23,7 +24,7 @@ type Feature = {
   still?: boolean;
 };
 
-const FEATURES: Feature[] = [
+const ALL_FEATURES: Feature[] = [
   {
     id: "tracker",
     icon: "bottle",
@@ -80,6 +81,10 @@ const FEATURES: Feature[] = [
     visual: <HelpVisual />,
   },
 ];
+
+// The Wellbeing stop only shows while that part of the app is switched on.
+const FEATURES = ALL_FEATURES.filter((f) => f.id !== "wellbeing" || WELLBEING_ENABLED);
+const COUNT_WORDS = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"];
 
 /** The features, strung along a path that draws itself as you scroll, with
  * the chick walking it from "Day 1" to its nest at the end. */
@@ -205,7 +210,7 @@ export function FeaturePath() {
           <Words text="first two years." from={3} wordClassName="np-ink-gradient" />
         </h2>
         <p className="np-in-view max-w-xl text-lg text-muted" style={revealDelay(300)}>
-          Six tools on one family account. Follow the chick.
+          {COUNT_WORDS[FEATURES.length]} tools on one family account. Follow the chick.
         </p>
       </div>
 

@@ -6,7 +6,8 @@ import { ANSWERS, TOPICS, answerById, popularFor, searchAnswers } from "./questi
 const top = (q: string, age?: number) => searchAnswers(q, age)[0]?.id;
 
 test("every answer is complete, unique and sourced from official pages", () => {
-  const official = /^https:\/\/(www\.cdc\.gov|safetosleep\.nichd\.nih\.gov|www\.healthychildren\.org)\//;
+  // Official guidance, plus the checked support lines (lib/support-resources.ts).
+  const official = /^https:\/\/(www\.cdc\.gov|safetosleep\.nichd\.nih\.gov|www\.healthychildren\.org|mchb\.hrsa\.gov|988lifeline\.org)\//;
   assert.equal(new Set(ANSWERS.map((a) => a.id)).size, ANSWERS.length);
   assert.equal(new Set(ANSWERS.map((a) => a.question)).size, ANSWERS.length);
   for (const a of ANSWERS) {

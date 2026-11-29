@@ -4,6 +4,7 @@
 // are part of the Log page (under the form). Tested in lib/nav.test.ts.
 
 import type { IconName } from "../app/ui/Icon";
+import { WELLBEING_ENABLED } from "./features.ts";
 
 export type NavItem = { key: string; label: string; href: string; icon: IconName };
 
@@ -29,9 +30,9 @@ export function navItems(childId: string | null, isProvider: boolean): NavItem[]
       href: childId ? `/children/${childId}/${section.key}` : "/dashboard",
     })),
     { key: "questions", label: "Questions", href: "/questions", icon: "question" },
-    { key: "wellbeing", label: "Wellbeing", href: "/wellbeing", icon: "heart" },
+    ...(WELLBEING_ENABLED ? [{ key: "wellbeing", label: "Wellbeing", href: "/wellbeing", icon: "heart" as const }] : []),
     { key: "help-board", label: "Help board", href: "/help-board", icon: "message" },
-    ...(isProvider ? [{ key: "alerts", label: "Alerts", href: "/alerts", icon: "alertTriangle" as const }] : []),
+    ...(isProvider && WELLBEING_ENABLED ? [{ key: "alerts", label: "Alerts", href: "/alerts", icon: "alertTriangle" as const }] : []),
   ];
 }
 

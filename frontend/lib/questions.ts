@@ -6,7 +6,15 @@
 // question no official page answered is left out rather than guessed.
 // Tested in lib/questions.test.ts.
 
+import { WELLBEING_ENABLED } from "./features.ts";
+import { SUPPORT_RESOURCES } from "./support-resources.ts";
+
 export const ANSWERS_LAST_VERIFIED = "2026-11-29";
+
+// Support lines come from the one checked list the Wellbeing page uses.
+const US = SUPPORT_RESOURCES.US;
+const crisisLine = US.crisisLine;
+const maternalLine = US.postpartumLines[0];
 
 export type Topic = "Feeding" | "Sleep" | "Crying" | "Body and care" | "Health" | "Growing" | "Safety";
 export const TOPICS: Topic[] = ["Feeding", "Sleep", "Crying", "Body and care", "Health", "Growing", "Safety"];
@@ -405,11 +413,13 @@ export const ANSWERS: Answer[] = [
     short: "It's OK to take a break. Hand your baby to another adult, or lay them on their back in a safe crib and step out of the room for a few minutes. Never shake a baby.",
     details: [
       "Feeling frustrated with a crying baby is common and doesn't make you a bad parent.",
-      "If you feel low or depressed, tell your own doctor. The Wellbeing page has a quick check-in and support lines.",
+      "If you feel low or depressed, tell your own doctor.",
+      `You can also call or text the ${maternalLine.name} any time: ${maternalLine.display}. It's free and confidential.`,
     ],
-    keywords: ["overwhelmed", "frustrated", "angry", "exhausted", "tired", "cant cope", "break", "shake", "stress", "breaking point"],
-    sources: [S.colic, S.infants],
-    link: "wellbeing",
+    callDoctor: [`If you feel you might hurt yourself or your baby, call or text ${crisisLine.display} now, or call ${US.emergencyNumber} in an emergency.`],
+    keywords: ["overwhelmed", "frustrated", "angry", "exhausted", "tired", "cant cope", "break", "shake", "stress", "breaking point", "depressed", "sad", "postpartum"],
+    sources: [S.colic, S.infants, { label: maternalLine.name, url: maternalLine.sourceUrl }, { label: crisisLine.name, url: crisisLine.sourceUrl }],
+    link: WELLBEING_ENABLED ? "wellbeing" : undefined,
   },
 
   // ---------------------------------------------------------- Body and care

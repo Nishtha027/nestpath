@@ -4,9 +4,9 @@ A companion app for new parents and the people around them. One family
 account holds the baby's **vaccine timeline** from the CDC schedule,
 **growth charts** against the WHO standards, a **live shared baby tracker**
 (feeds, sleep, diapers) that updates on every caregiver's screen at once,
-**appointment booking** with a visit-prep checklist, a **postpartum
-check-in** (EPDS) that puts support first, and a **help board** where
-friends and family can claim a meal or an errand.
+**appointment booking** with a visit-prep checklist, an **age-by-age
+guide**, **checked answers** to everyday parenting questions, and a
+**help board** where friends and family can claim a meal or an errand.
 
 > Portfolio project by Nishtha027. It's a working demo, not a medical
 > product: see the [disclaimer](#medical-disclaimer).
@@ -62,12 +62,6 @@ All taken from a local copy running made-up demo data.
 | ![Guide: the 4 to 6 month stage on a 0 to 24 month track, today's idea, and milestones to tick](docs/images/guide.webp) | ![Questions: search box and questions parents often ask at this age](docs/images/questions.webp) |
 | **Appointments** (visit-prep checklist) | **Help board** |
 | ![Booked visit with questions to ask](docs/images/appointments.webp) | ![Help board with open requests](docs/images/help-board.webp) |
-
-**Wellbeing and provider alerts:**
-
-| Check-in result | Item 10 answered: support first | Provider alerts |
-|---|---|---|
-| ![Wellbeing result](docs/images/wellbeing-result.webp) | ![Support-first result with crisis lines](docs/images/wellbeing-item10.webp) | ![Provider alerts feed](docs/images/alerts.webp) |
 
 On a phone the app switches to a bottom tab bar:
 
@@ -125,7 +119,10 @@ On a phone the app switches to a bottom tab bar:
   are left out rather than guessed.
 - **Appointments.** Providers publish slots; booking is race-safe and
   attaches a visit-prep checklist that matches the baby's age.
-- **Postpartum check-in.** The 10-question EPDS with its published
+- **Postpartum check-in (switched off for now).** Built and tested, but
+  hidden from the app by `WELLBEING_ENABLED` in `frontend/lib/features.ts`;
+  set it to `true` to bring back the page and the provider Alerts feed.
+  The 10-question EPDS with its published
   scoring. Any answer above "Never" on item 10 (self-harm) is treated as
   high risk on the server, whatever the total, and the result page then
   opens with crisis support. Flagged results reach a provider-only

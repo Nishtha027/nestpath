@@ -8,6 +8,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { activeNavKey, navItems, splitForBottomBar } from "./nav.ts";
+import { WELLBEING_ENABLED } from "./features.ts";
 
 const FRONTEND = fileURLToPath(new URL("..", import.meta.url));
 const read = (...path: string[]) => readFileSync(join(FRONTEND, ...path), "utf8");
@@ -15,8 +16,10 @@ const read = (...path: string[]) => readFileSync(join(FRONTEND, ...path), "utf8"
 test("the bottom bar has Home, Log, History and Vaccines; More has the rest", () => {
   const { bar, more } = splitForBottomBar(navItems("c1", false));
   assert.deepEqual(bar.map((i) => i.label), ["Home", "Log", "History", "Vaccines"]);
-  assert.deepEqual(more.map((i) => i.label), ["Growth", "Guide", "Appointments", "Questions", "Wellbeing", "Help board"]);
-  assert.deepEqual(splitForBottomBar(navItems("c1", true)).more.at(-1)?.label, "Alerts");
+  assert.deepEqual(more.map((i) => i.label), ["Growth", "Guide", "Appointments", "Questions", ...(WELLBEING_ENABLED ? ["Wellbeing"] : []), "Help board"]);
+  // Alerts (flagged Wellbeing check-ins) is for providers, and only while Wellbeing is on.
+  assert.equal(splitForBottomBar(navItems("c1", true)).more.at(-1)?.label, WELLBEING_ENABLED ? "Alerts" : "Help board");
+  assert.equal(navItems("c1", false).some((i) => i.key === "wellbeing"), WELLBEING_ENABLED);
 });
 
 test("child sections point at the selected child, or Home when there's none", () => {

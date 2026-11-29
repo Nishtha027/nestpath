@@ -7,6 +7,7 @@
 
 import { LIMITS, ML_PER_OZ, type VolumeUnit } from "./tracker.ts";
 import type { CareLogType, DiaperKind, FeedSide } from "./types.ts";
+import { WELLBEING_ENABLED } from "./features.ts";
 
 /** Sections a sentence can open, by their lib/nav.ts keys. */
 export type VoiceSection =
@@ -180,6 +181,7 @@ export function parseVoiceCommand(text: string, now: Date = new Date(), unit: Vo
   // Opening a page: "open vaccines", "show me the history", "go home".
   if (has(s, /\b(open|show|go to|go|take me to|see|view|check)\b/)) {
     for (const [section, re, label] of SECTIONS) {
+      if (section === "wellbeing" && !WELLBEING_ENABLED) continue;
       if (re.test(s)) return { kind: "navigate", section, summary: `Opening ${label}` };
     }
   }
