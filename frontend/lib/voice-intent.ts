@@ -16,6 +16,8 @@ export type VoiceSection =
   | "insights"
   | "vaccines"
   | "growth"
+  | "guide"
+  | "questions"
   | "appointments"
   | "wellbeing"
   | "help-board";
@@ -28,6 +30,8 @@ export type VoiceIntent =
   /** Stop the running timer, at `endedAt` when a time was said. */
   | { kind: "sleep-stop"; endedAt: string | null; summary: string }
   | { kind: "navigate"; section: VoiceSection; summary: string }
+  /** A parenting question ("is it normal she spits up?"): look it up. */
+  | { kind: "ask"; query: string }
   /** A detail is missing (which feed, which diaper): open that form. */
   | { kind: "open-form"; type: CareLogType; summary: string }
   /** Understood, but a number is out of range. */
@@ -35,7 +39,7 @@ export type VoiceIntent =
   | { kind: "unknown" };
 
 /** Sentences to show as examples (and to tap instead of speaking). */
-export const VOICE_EXAMPLES = ["120 ml bottle", "Wet diaper", "She fell asleep", "Left side for 15 minutes", "Open vaccines"];
+export const VOICE_EXAMPLES = ["120 ml bottle", "Wet diaper", "She fell asleep", "Left side for 15 minutes", "Open vaccines", "Is spit-up normal?"];
 
 // ---------------------------------------------------------------- words
 
@@ -158,6 +162,8 @@ const SECTIONS: [VoiceSection, RegExp, string][] = [
   ["insights", /\b(insights?|charts?|stats|statistics|averages?|trends?)\b/, "Insights"],
   ["vaccines", /\b(vaccines?|vaccinations?|shots?|immuni[sz]ations?)\b/, "Vaccines"],
   ["growth", /\b(growth|weight chart|percentiles?)\b/, "Growth"],
+  ["guide", /\b(guide|guidance|milestones?|parenting tips|advice)\b/, "Guide"],
+  ["questions", /\b(questions?|faq|answers?)\b/, "Questions"],
   ["appointments", /\b(appointments?|doctor|pediatrician|paediatrician|bookings?|check ?ups?)\b/, "Appointments"],
   ["wellbeing", /\b(wellbeing|well being|mental health|check in|support lines?)\b/, "Wellbeing"],
   ["help-board", /\b(help board|help requests?|helpers?)\b/, "Help board"],
@@ -176,6 +182,16 @@ export function parseVoiceCommand(text: string, now: Date = new Date(), unit: Vo
     for (const [section, re, label] of SECTIONS) {
       if (re.test(s)) return { kind: "navigate", section, summary: `Opening ${label}` };
     }
+  }
+
+  // A question to look up, not something to log: "when can she eat
+  // peanut?", "is it normal he spits up". Requests like "can you log a
+  // bottle" stay commands.
+  if (
+    (/^(how|when|what|whats|why|is|are|can|could|should|does|do|will|which)\b/.test(s.trim()) || text.trim().endsWith("?")) &&
+    !has(s, /\b(you|log|add|record|save|note|start|stop)\b/)
+  ) {
+    return { kind: "ask", query: text.trim() };
   }
 
   const when = spokenTime(s, now);

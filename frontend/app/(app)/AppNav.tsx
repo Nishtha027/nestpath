@@ -128,7 +128,7 @@ export function AppNav() {
               <Link
                 href={tab.href}
                 aria-current={tab.active ? "page" : undefined}
-                className={`relative inline-flex min-h-11 items-center rounded-full px-3 text-sm sm:px-4 transition-colors ${
+                className={`relative inline-flex min-h-11 items-center rounded-full px-3 text-sm transition-colors ${
                   tab.active ? "font-bold text-night" : "font-semibold text-night-muted hover:bg-night-raised hover:text-on-night"
                 }`}
               >

@@ -58,6 +58,8 @@ All taken from a local copy running made-up demo data.
 | ![Quick log for a bottle feed](docs/images/log.webp) | ![Insights: averages and feeds per day](docs/images/insights.webp) |
 | **Vaccines** (overdue doses, closed windows) | **Growth** (WHO percentile bands) |
 | ![Vaccine timeline](docs/images/vaccines.webp) | ![Weight and length on the WHO growth curves](docs/images/growth.webp) |
+| **Guide** (age-by-age milestones and tips) | **Questions** (checked answers to everyday questions) |
+| ![Guide: the 4 to 6 month stage on a 0 to 24 month track, today's idea, and milestones to tick](docs/images/guide.webp) | ![Questions: search box and questions parents often ask at this age](docs/images/questions.webp) |
 | **Appointments** (visit-prep checklist) | **Help board** |
 | ![Booked visit with questions to ask](docs/images/appointments.webp) | ![Help board with open requests](docs/images/help-board.webp) |
 
@@ -107,6 +109,20 @@ On a phone the app switches to a bottom tab bar:
     box for browsers without it.
   - A printable **pediatrician summary** of the last 7 days.
   - Numbers only: it never judges an amount.
+- **Age-by-age guide.** Eight stages from birth to 2 years. The Guide
+  opens on the baby's own stage and shows what most children do by the
+  end of it (the CDC milestone checklist), plus play, feeding, sleep and
+  safety tips, when to call the doctor, and what to do if development is
+  a worry. Everything is paraphrased from CDC, NIH Safe to Sleep and AAP
+  pages, with the sources and the date they were checked on the page.
+  Home shows the current stage.
+- **Everyday questions.** A searchable library of 36 common questions
+  (spit-up, poop colors, fever, crying, solids, teething, safe sleep and
+  more). Each answer gives the short answer, the details, when to call the
+  doctor, and the CDC, NIH or AAP page it comes from. Suggestions fit the
+  baby's age, and asking the voice assistant a question ("is it normal she
+  spits up?") reads the answer aloud. Questions with no official answer
+  are left out rather than guessed.
 - **Appointments.** Providers publish slots; booking is race-safe and
   attaches a visit-prep checklist that matches the baby's age.
 - **Postpartum check-in.** The 10-question EPDS with its published

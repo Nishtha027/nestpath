@@ -13,6 +13,7 @@ const CHILD_SECTIONS: { key: string; label: string; icon: IconName }[] = [
   { key: "history", label: "History", icon: "list" },
   { key: "vaccines", label: "Vaccines", icon: "shield" },
   { key: "growth", label: "Growth", icon: "trendUp" },
+  { key: "guide", label: "Guide", icon: "book" },
   { key: "appointments", label: "Appointments", icon: "calendar" },
 ];
 
@@ -27,6 +28,7 @@ export function navItems(childId: string | null, isProvider: boolean): NavItem[]
       ...section,
       href: childId ? `/children/${childId}/${section.key}` : "/dashboard",
     })),
+    { key: "questions", label: "Questions", href: "/questions", icon: "question" },
     { key: "wellbeing", label: "Wellbeing", href: "/wellbeing", icon: "heart" },
     { key: "help-board", label: "Help board", href: "/help-board", icon: "message" },
     ...(isProvider ? [{ key: "alerts", label: "Alerts", href: "/alerts", icon: "alertTriangle" as const }] : []),
@@ -45,7 +47,7 @@ export function activeNavKey(pathname: string): string | null {
     if (child[1] === "share") return "appointments";
     return CHILD_SECTIONS.some((s) => s.key === child[1]) ? child[1] : null;
   }
-  for (const key of ["wellbeing", "help-board", "alerts"]) {
+  for (const key of ["questions", "wellbeing", "help-board", "alerts"]) {
     if (pathname === `/${key}` || pathname.startsWith(`/${key}/`)) return key;
   }
   return null;

@@ -109,13 +109,28 @@ test("opening pages", () => {
   assert.equal(section("go home"), "home");
   assert.equal(section("open the help board"), "help-board");
   assert.equal(section("I want to see the doctor"), "appointments");
+  assert.equal(section("show me the milestones"), "guide");
+  assert.equal(section("open the guide"), "guide");
   assert.equal(section("go to sleep"), "sleep-start", "not a page");
+});
+
+test("questions are looked up, not logged", () => {
+  const ask = (text: string) => {
+    const intent = parse(text);
+    return intent.kind === "ask" ? intent.query : intent.kind;
+  };
+  assert.equal(ask("Is it normal she spits up?"), "Is it normal she spits up?");
+  assert.equal(ask("how much formula should he drink"), "how much formula should he drink");
+  assert.equal(ask("when can she eat peanut butter"), "when can she eat peanut butter");
+  assert.equal(parse("can you log a 120 ml bottle").kind, "log", "a request stays a command");
+  assert.equal(parse("open questions").kind, "navigate");
 });
 
 test("out-of-range numbers and unclear sentences", () => {
   assert.equal(parse("bottle of 900 ml").kind, "invalid");
   assert.equal(parse("breastfed for 300 minutes").kind, "invalid");
   assert.equal(parse("she fed").kind, "open-form");
-  assert.equal(parse("what's the weather").kind, "unknown");
+  assert.equal(parse("what's the weather").kind, "ask", "a question, even one NestPath can't answer");
+  assert.equal(parse("blue elephant").kind, "unknown");
   assert.equal(parse("   ").kind, "unknown");
 });

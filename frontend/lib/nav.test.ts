@@ -15,7 +15,7 @@ const read = (...path: string[]) => readFileSync(join(FRONTEND, ...path), "utf8"
 test("the bottom bar has Home, Log, History and Vaccines; More has the rest", () => {
   const { bar, more } = splitForBottomBar(navItems("c1", false));
   assert.deepEqual(bar.map((i) => i.label), ["Home", "Log", "History", "Vaccines"]);
-  assert.deepEqual(more.map((i) => i.label), ["Growth", "Appointments", "Wellbeing", "Help board"]);
+  assert.deepEqual(more.map((i) => i.label), ["Growth", "Guide", "Appointments", "Questions", "Wellbeing", "Help board"]);
   assert.deepEqual(splitForBottomBar(navItems("c1", true)).more.at(-1)?.label, "Alerts");
 });
 
@@ -23,13 +23,15 @@ test("child sections point at the selected child, or Home when there's none", ()
   const items = navItems("c1", false);
   assert.equal(items.find((i) => i.key === "log")?.href, "/children/c1/log");
   assert.equal(items.find((i) => i.key === "growth")?.href, "/children/c1/growth");
-  assert.ok(navItems(null, false).filter((i) => i.key !== "wellbeing" && i.key !== "help-board").every((i) => i.href === "/dashboard"));
+  assert.ok(navItems(null, false).filter((i) => !["wellbeing", "help-board", "questions"].includes(i.key)).every((i) => i.href === "/dashboard"));
 });
 
 test("every page marks one section as current", () => {
   assert.equal(activeNavKey("/dashboard"), "home");
   assert.equal(activeNavKey("/children/c1/log"), "log");
   assert.equal(activeNavKey("/children/c1/history"), "history");
+  assert.equal(activeNavKey("/children/c1/guide"), "guide");
+  assert.equal(activeNavKey("/questions"), "questions");
   assert.equal(activeNavKey("/children/c1/care-log"), "history");
   assert.equal(activeNavKey("/children/c1/insights"), "log", "Insights are part of Log now");
   assert.ok(!navItems("c1", false).some((i) => i.key === "insights"), "no separate Insights tab");

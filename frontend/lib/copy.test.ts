@@ -68,7 +68,7 @@ function sourceFiles(dir: string): string[] {
 test("UI text has no filler phrases or em dashes", () => {
   const banned = /seamless|effortless|empower|journey|gentle reminder|Here(?:'|&apos;)s|Let(?:'|&apos;)s|Oops|—| -- /i;
   const offenders: string[] = [];
-  for (const path of [...sourceFiles(join(FRONTEND, "app")), join(FRONTEND, "lib", "wellbeing.ts"), join(FRONTEND, "lib", "support-resources.ts")]) {
+  for (const path of [...sourceFiles(join(FRONTEND, "app")), join(FRONTEND, "lib", "wellbeing.ts"), join(FRONTEND, "lib", "support-resources.ts"), join(FRONTEND, "lib", "guidance.ts"), join(FRONTEND, "lib", "questions.ts")]) {
     readFileSync(path, "utf8")
       .split("\n")
       .forEach((line, i) => {

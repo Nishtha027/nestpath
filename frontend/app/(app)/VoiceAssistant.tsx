@@ -11,6 +11,9 @@ import { formatDuration, minutesBetween } from "@/lib/tracker";
 import type { CareLog, CareLogLatest } from "@/lib/types";
 import { useVolumeUnit } from "@/lib/volume-unit";
 import { parseVoiceCommand, VOICE_EXAMPLES, type VoiceIntent, type VoiceSection } from "@/lib/voice-intent";
+import { searchAnswers } from "@/lib/questions";
+import { completedMonths } from "@/lib/guidance";
+import { todayISO } from "@/lib/dates";
 import { Icon } from "../ui/Icon";
 
 // The browser's speech recognition (Chrome, Edge, Safari). Not in
@@ -146,6 +149,16 @@ export function VoiceAssistant() {
     if (intent.kind === "navigate") {
       router.push(hrefFor(intent.section));
       return finish({ tone: "success", text: `${intent.summary}.` });
+    }
+    if (intent.kind === "ask") {
+      // Read the best checked answer aloud, and open it on Questions.
+      const age = selectedChild ? completedMonths(selectedChild.birth_date, todayISO()) : undefined;
+      const best = searchAnswers(intent.query, age)[0];
+      const href = `/questions?q=${encodeURIComponent(intent.query)}${best ? `&open=${best.id}` : ""}`;
+      router.push(href);
+      return best
+        ? finish({ tone: "success", text: best.short, link: { href, label: "Read the full answer" } })
+        : finish({ tone: "info", text: "I don't have a checked answer for that yet. Opening Questions so you can look around, or ask your pediatrician." });
     }
 
     const child = selectedChild;
