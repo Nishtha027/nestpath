@@ -122,7 +122,7 @@ export function MilestoneChecklist({ stage, childId, name }: { stage: GuideStage
             ))}
           </div>
           {/* the nest itself */}
-          <div className="-mt-1.5 h-3.5 rounded-full bg-night-raised shadow-[inset_0_-3px_0_rgba(0,0,0,0.25)]" />
+          <div className="-mt-1.5 h-3.5 rounded-full bg-night-raised shadow-[inset_0_-3px_0_var(--np-night)]" />
         </div>
       </div>
 

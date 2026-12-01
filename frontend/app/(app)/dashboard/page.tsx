@@ -1,17 +1,14 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { apiFetch, ApiError } from "@/lib/api";
 import type { Child } from "@/lib/types";
 import { ageLabel, useAppState } from "@/lib/app-state";
-import { BUTTON_PRIMARY, BUTTON_SECONDARY, CARD, FIELD, INPUT, LABEL, SECTION_TITLE } from "@/lib/ui";
-import { Message } from "../../ui/Message";
+import { SECTION_TITLE } from "@/lib/ui";
 import { Loading } from "../../ui/Loading";
 import { Chick } from "../../ui/illustrations";
 import { Icon, type IconName } from "../../ui/Icon";
-import { InviteCode } from "./InviteCode";
 import { TrackerTiles } from "./TrackerTiles";
 import { GuideCard } from "./GuideCard";
 import { LoadError } from "../LoadError";
@@ -81,93 +78,9 @@ const QUICK: { type: string; label: string; icon: IconName }[] = [
   { type: "diaper", label: "Diaper", icon: "diaper" },
 ];
 
-function AddChildForm({
-  onSubmit,
-  name,
-  setName,
-  birthDate,
-  setBirthDate,
-  creating,
-}: {
-  onSubmit: (e: FormEvent) => void;
-  name: string;
-  setName: (v: string) => void;
-  birthDate: string;
-  setBirthDate: (v: string) => void;
-  creating: boolean;
-}) {
-  return (
-    <form onSubmit={onSubmit} className="flex flex-wrap items-end gap-3">
-      <div className={`${FIELD} min-w-0 flex-1 basis-48`}>
-        <label htmlFor="child-name" className={LABEL}>
-          Name
-        </label>
-        <input
-          id="child-name"
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          required
-          className={INPUT}
-        />
-      </div>
-      <div className={`${FIELD} min-w-0 flex-1 basis-40`}>
-        <label htmlFor="child-birth-date" className={LABEL}>
-          Birth date
-        </label>
-        <input
-          id="child-birth-date"
-          type="date"
-          value={birthDate}
-          onChange={(e) => setBirthDate(e.target.value)}
-          required
-          className={INPUT}
-        />
-      </div>
-      <button type="submit" disabled={creating} className={BUTTON_PRIMARY}>
-        {creating ? "Adding..." : "Add child"}
-      </button>
-    </form>
-  );
-}
-
 export default function HomePage() {
-  const {
-    token,
-    childList,
-    childrenLoading,
-    childrenError,
-    retryChildren,
-    addChild,
-    selectChild,
-    selectedChild,
-  } = useAppState();
+  const { token, childList, childrenLoading, childrenError, retryChildren, selectChild, selectedChild } = useAppState();
   const router = useRouter();
-
-  const [name, setName] = useState("");
-  const [birthDate, setBirthDate] = useState("");
-  const [creating, setCreating] = useState(false);
-  const [createError, setCreateError] = useState<string | null>(null);
-
-  async function handleCreate(e: FormEvent) {
-    e.preventDefault();
-    setCreateError(null);
-    setCreating(true);
-    try {
-      const child = await apiFetch<Child>("/children", {
-        token,
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, birth_date: birthDate }),
-      });
-      addChild(child);
-      selectChild(child.id);
-      router.push(`/children/${child.id}/vaccines`);
-    } catch (err) {
-      setCreateError(err instanceof ApiError ? err.message : "Couldn't add the child. Try again.");
-      setCreating(false);
-    }
-  }
 
   const ready = !childrenLoading && !childrenError;
 
@@ -177,16 +90,6 @@ export default function HomePage() {
   useEffect(() => {
     if (needsSetup) router.replace("/setup");
   }, [needsSetup, router]);
-  const form = (
-    <AddChildForm
-      onSubmit={handleCreate}
-      name={name}
-      setName={setName}
-      birthDate={birthDate}
-      setBirthDate={setBirthDate}
-      creating={creating}
-    />
-  );
 
   return (
     <>
@@ -236,40 +139,7 @@ export default function HomePage() {
         </section>
       )}
 
-      {ready && childList.length === 0 && (
-        <section className={CARD}>
-          <h2 className={SECTION_TITLE}>Add your baby</h2>
-          {form}
-          {createError && <Message tone="error">{createError}</Message>}
-        </section>
-      )}
-      {childList.length > 0 && (
-        <details className="group">
-          <summary className={`${BUTTON_SECONDARY} cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-            Add another child
-          </summary>
-          <div className={`${CARD} mt-3`}>
-            {form}
-            {createError && <Message tone="error">{createError}</Message>}
-          </div>
-        </details>
-      )}
-
-      <section className="np-enter np-card np-grain relative isolate flex flex-col gap-4 overflow-hidden rounded-[1.75rem] bg-lime p-6 sm:p-7">
-        <div className="flex items-start justify-between gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className={SECTION_TITLE}>Invite a caregiver</h2>
-            <p className="text-sm text-ink">Partner, grandparent or nanny: everyone logs to the same timeline.</p>
-          </div>
-          <span
-            aria-hidden="true"
-            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-on-primary"
-          >
-            <Icon name="share" className="h-5 w-5" />
-          </span>
-        </div>
-        <InviteCode token={token} />
-      </section>
+      {/* Adding a child and the family invite code live in Settings. */}
     </>
   );
 }

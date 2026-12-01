@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useAppState } from "@/lib/app-state";
 import { activeNavKey, navItems } from "@/lib/nav";
 import { Chick } from "../ui/illustrations";
+import { Icon } from "../ui/Icon";
 
 export function AppNav() {
   const { caregiver, logout } = useAuth();
@@ -100,6 +101,18 @@ export function AppNav() {
             </span>
             {caregiver?.email}
           </span>
+          <Link
+            href="/settings"
+            aria-label="Settings"
+            aria-current={pathname === "/settings" ? "page" : undefined}
+            className={`np-press inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
+              pathname === "/settings"
+                ? "border-night-yellow bg-night-yellow text-night"
+                : "border-night-line text-on-night hover:border-night-yellow hover:text-night-yellow"
+            }`}
+          >
+            <Icon name="settings" className="h-5 w-5" />
+          </Link>
           <button
             type="button"
             onClick={() => {

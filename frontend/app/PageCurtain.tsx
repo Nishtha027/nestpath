@@ -2,6 +2,7 @@
 
 import { useEffect, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
+import { prefersLessMotion } from "@/lib/preferences";
 
 type Vars = CSSProperties & Record<`--${string}`, string>;
 
@@ -27,7 +28,7 @@ function reveal() {
  * reduced motion, or if a transition is already running. */
 export function coverThen(go: () => void) {
   const html = document.documentElement;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || html.dataset.curtain) {
+  if (prefersLessMotion() || html.dataset.curtain) {
     go();
     return;
   }

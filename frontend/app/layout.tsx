@@ -5,6 +5,8 @@ import { AuthProvider } from "@/lib/auth-context";
 import { Footer } from "./ui/Footer";
 import { MotionGuard } from "./MotionGuard";
 import { PageCurtain } from "./PageCurtain";
+import { PreferenceSync } from "./PreferenceSync";
+import { APPEARANCE_SCRIPT } from "@/lib/appearance";
 
 // Both are downloaded at build time and served from this app (no request
 // to Google at runtime). Only the weights the UI uses are loaded; the
@@ -36,8 +38,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // suppressHydrationWarning: the script below adds np-js to <html> before
-    // React hydrates, so the class list differs from the server's on purpose.
+    // suppressHydrationWarning: the scripts below add np-js (and the theme
+    // and np-calm from Settings) to <html> before React hydrates, so its
+    // attributes differ from the server's on purpose.
     <html lang="en" className={`${nunito.variable} ${fredoka.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         {/* Scroll reveals only hide content when scripts run (globals.css),
@@ -48,11 +51,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               "var h=document.documentElement;h.classList.add('np-js');try{if(sessionStorage.getItem('np-intro'))h.classList.add('np-intro-seen')}catch(e){}",
           }}
         />
+        {/* Light or dark, and Reduce motion, from Settings: set before the
+            first paint so the page never flashes the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col bg-page text-ink">
         <AuthProvider>{children}</AuthProvider>
         <Footer />
         <MotionGuard />
+        <PreferenceSync />
         <PageCurtain />
       </body>
     </html>

@@ -16,9 +16,8 @@
  * wordmark, --font-body (Nunito) for everything else. app/layout.tsx loads
  * the files with next/font; change the family in one place here.
  *
- * Light theme only for now. To add a dark theme later, redefine these same
- * --np-* variables under a selector such as :root[data-theme="dark"] (or a
- * prefers-color-scheme media query) -- no component needs to change.
+ * The dark theme redefines these same --np-* variables under
+ * :root[data-theme="dark"] (below), so no component needs to change.
  * ---------------------------------------------------------------------- */
 :root {
   /* Type */
@@ -126,6 +125,105 @@
   --np-night-pink: #ffc3a0;
   --np-night-blue: #d6f58c;
   --np-night-yellow: #b6fe00;
+}
+
+/* Dark theme (Settings > Appearance; set on <html> by the script in
+ * app/layout.tsx). The paper turns to a deep forest-black and text turns
+ * light; the forest bands keep their own night tokens. Checked by
+ * lib/contrast.test.ts like the light theme. */
+:root[data-theme="dark"],
+.np-dark-scope {
+  --np-page: #0d180e;
+  --np-surface: #142315;
+  --np-pink-soft: #3a261b;
+  --np-blue-soft: #1e3313;
+  --np-blue-mid: #2f4d1c;
+  --np-neutral-bg: #1c2a1c;
+
+  --np-line: #253726;
+  --np-line-strong: #71886b;
+
+  --np-ink: #eef1e4;
+  --np-muted: #a9b7a2;
+
+  --np-primary: #b6fe00;
+  --np-primary-hover: #cbff4f;
+  --np-on-primary: #0b360b;
+  --np-primary-ink: #c6f56a;
+  --np-secondary-hover: #4a3022;
+  --np-secondary-ink: #ffb68c;
+  --np-focus: #d6f58c;
+
+  --np-danger-ink: #ff95a3;
+  --np-danger-bg: #3b1a1f;
+  --np-on-danger: #2a0b10;
+  --np-success-ink: #a2e494;
+  --np-success-bg: #1a3317;
+  --np-warning-ink: #f6c96f;
+  --np-warning-bg: #352810;
+  --np-neutral-ink: #bcc4b4;
+
+  --np-crisis-bg: #3d1520;
+  --np-crisis-ink: #ffd8e0;
+  --np-crisis-accent: #ff7393;
+  --np-on-crisis: #2a0510;
+
+  --np-chart-band-outer: #1c3117;
+  --np-chart-median: #d6f58c;
+  --np-chart-child: #ff8a52;
+  --np-chart-grid: #2a3c2a;
+
+  /* Characters keep dark faces and a soft shadow on the dark paper. */
+  --np-art-face: #0f2410;
+  --np-art-shadow: #0a140a;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* Bright accent cards (lime, peach, the lime buttons) stay bright in the
+ * dark theme, so everything on them goes back to the light theme's colors:
+ * dark text, light inner cards, forest buttons. np-light-scope and
+ * np-dark-scope (above) pin a block to one theme: the previews in Settings. */
+:root[data-theme="dark"] :is(.bg-lime, .bg-night-pink, .bg-night-yellow, .bg-night-blue, .np-light-scope) {
+  --np-page: #f3f0e4;
+  --np-surface: #fcfbf5;
+  --np-pink-soft: #f8e0cd;
+  --np-blue-soft: #e6f3c0;
+  --np-neutral-bg: #e9e6da;
+  --np-line: #e1dccb;
+  --np-line-strong: #7a8070;
+  --np-ink: #0f2410;
+  --np-muted: #4d594a;
+  --np-primary: #0d470c;
+  --np-primary-hover: #083507;
+  --np-on-primary: #d8ff70;
+  --np-primary-ink: #0d470c;
+  --np-focus: #0d470c;
+  color: var(--np-ink);
+}
+
+/* Settings > Reduce motion: the same calm as the device's reduced-motion
+ * setting, for this browser (np-calm on <html>, see app/layout.tsx). */
+.np-calm *,
+.np-calm ::before,
+.np-calm ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+.np-calm [class*="np-loop-"],
+.np-calm .np-enter,
+.np-calm .np-reveal,
+.np-calm .np-reveal-art,
+.np-calm .np-cheer {
+  animation: none !important;
+}
+.np-calm .np-cta:hover .np-nudge,
+.np-calm .np-cta:focus-visible .np-nudge {
+  transform: none !important;
 }
 
 /* No default palette: only the tokens above exist as Tailwind colors, so a
@@ -601,6 +699,15 @@
   );
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+/* Dark theme: the text is lime, so the highlighter stroke goes deep green. */
+:root[data-theme="dark"] .np-ink-gradient {
+  background: linear-gradient(
+    transparent 58%,
+    var(--np-blue-mid) 58%,
+    var(--np-blue-mid) 88%,
+    transparent 88%
+  );
 }
 
 /* Blocks fade and rise in as they scroll into view. */

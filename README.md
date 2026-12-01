@@ -127,6 +127,12 @@ On a phone the app switches to a bottom tab bar:
   high risk on the server, whatever the total, and the result page then
   opens with crisis support. Flagged results reach a provider-only
   **Alerts** feed, without names or answers.
+- **Settings.** Your children and **Add another child**, **light and dark
+  themes** (or match the device), Reduce motion, ml or oz, voice assistant
+  options, and the family invite code. Dark mode redefines the same color
+  tokens, keeps the lime and peach accents bright, and passes the same
+  contrast checks as light mode. Theme and motion are applied before the
+  first paint, so pages never flash the wrong theme.
 - **Help board.** Post a need with a time window; someone else in the
   family claims it. Claims are race-safe, and you can't claim your own.
 

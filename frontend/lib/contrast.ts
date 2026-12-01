@@ -90,12 +90,21 @@ export const PAIRS: Pair[] = [
 
 /** The --np-* tokens from the :root block of a stylesheet, with
  * var(--np-x) references resolved to their hex values. */
-export function parseTokens(css: string): Record<string, string> {
+export function parseTokens(css: string, theme: "light" | "dark" = "light"): Record<string, string> {
   const root = css.match(/:root\s*\{([\s\S]*?)\n\}/);
   if (!root) throw new Error("no :root block found");
   const raw: Record<string, string> = {};
-  for (const [, name, value] of root[1].matchAll(/--np-([\w-]+):\s*([^;]+);/g)) {
-    raw[name] = value.trim();
+  const blocks = [root[1]];
+  if (theme === "dark") {
+    // The dark block overrides the light tokens it names; the rest carry over.
+    const dark = css.match(/^:root\[data-theme="dark"\][^{]*\{([\s\S]*?)\n\}/m);
+    if (!dark) throw new Error('no :root[data-theme="dark"] block found');
+    blocks.push(dark[1]);
+  }
+  for (const block of blocks) {
+    for (const [, name, value] of block.matchAll(/--np-([\w-]+):\s*([^;]+);/g)) {
+      raw[name] = value.trim();
+    }
   }
   const resolve = (name: string, seen: string[] = []): string => {
     const value = raw[name];

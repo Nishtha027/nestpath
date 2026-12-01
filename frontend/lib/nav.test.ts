@@ -35,6 +35,7 @@ test("every page marks one section as current", () => {
   assert.equal(activeNavKey("/children/c1/history"), "history");
   assert.equal(activeNavKey("/children/c1/guide"), "guide");
   assert.equal(activeNavKey("/questions"), "questions");
+  assert.equal(activeNavKey("/settings"), "settings");
   assert.equal(activeNavKey("/children/c1/care-log"), "history");
   assert.equal(activeNavKey("/children/c1/insights"), "log", "Insights are part of Log now");
   assert.ok(!navItems("c1", false).some((i) => i.key === "insights"), "no separate Insights tab");

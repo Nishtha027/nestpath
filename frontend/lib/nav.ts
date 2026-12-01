@@ -18,6 +18,10 @@ const CHILD_SECTIONS: { key: string; label: string; icon: IconName }[] = [
   { key: "appointments", label: "Appointments", icon: "calendar" },
 ];
 
+/** Settings: a gear in the header on wide screens, and last in the phone's
+ * More sheet, rather than one more top tab. */
+export const SETTINGS_ITEM: NavItem = { key: "settings", label: "Settings", href: "/settings", icon: "settings" };
+
 export const BOTTOM_BAR_KEYS = ["home", "log", "history", "vaccines"] as const;
 
 /** Every section, in order. With no child yet, the child sections lead
@@ -48,7 +52,7 @@ export function activeNavKey(pathname: string): string | null {
     if (child[1] === "share") return "appointments";
     return CHILD_SECTIONS.some((s) => s.key === child[1]) ? child[1] : null;
   }
-  for (const key of ["questions", "wellbeing", "help-board", "alerts"]) {
+  for (const key of ["questions", "wellbeing", "help-board", "alerts", "settings"]) {
     if (pathname === `/${key}` || pathname.startsWith(`/${key}/`)) return key;
   }
   return null;

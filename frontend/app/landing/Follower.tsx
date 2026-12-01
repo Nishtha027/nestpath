@@ -13,7 +13,7 @@ export function Follower() {
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || !matchMedia(FINE_POINTER).matches || matchMedia(REDUCE).matches) return;
+    if (!el || !matchMedia(FINE_POINTER).matches || matchMedia(REDUCE).matches || document.documentElement.classList.contains("np-calm")) return;
     let x = 0;
     let y = 0;
     let tx = 0;

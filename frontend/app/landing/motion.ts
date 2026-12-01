@@ -23,7 +23,7 @@ const subscribeReduce = subscribeMedia(REDUCE);
 export function useReducedMotion(): boolean {
   return useSyncExternalStore(
     subscribeReduce,
-    () => matchMedia(REDUCE).matches,
+    () => matchMedia(REDUCE).matches || document.documentElement.classList.contains("np-calm"),
     () => false
   );
 }

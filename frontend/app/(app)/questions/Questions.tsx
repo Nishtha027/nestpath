@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { useAppState } from "@/lib/app-state";
 import { completedMonths } from "@/lib/guidance";
 import { todayISO } from "@/lib/dates";
+import { prefersLessMotion } from "@/lib/preferences";
 import { ANSWERS, ANSWERS_LAST_VERIFIED, TOPICS, popularFor, searchAnswers, type Topic } from "@/lib/questions";
 import { Icon } from "@/app/ui/Icon";
 import { BearCub, Chick } from "@/app/ui/illustrations";
@@ -59,7 +60,7 @@ export function Questions() {
     e.preventDefault();
     // Read the box itself: a submit right after typing can beat the state update.
     ask(input.current?.value ?? query);
-    document.getElementById("answers")?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    document.getElementById("answers")?.scrollIntoView({ behavior: prefersLessMotion() ? "auto" : "smooth", block: "start" });
   }
 
   function toggle(id: string) {

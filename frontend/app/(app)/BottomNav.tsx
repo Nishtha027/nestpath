@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { useAppState } from "@/lib/app-state";
-import { activeNavKey, navItems, splitForBottomBar } from "@/lib/nav";
+import { SETTINGS_ITEM, activeNavKey, navItems, splitForBottomBar } from "@/lib/nav";
 import { Icon } from "../ui/Icon";
 import { Sheet, type SheetHandle } from "../ui/Sheet";
 
@@ -19,7 +19,9 @@ export function BottomNav() {
   const pathname = usePathname();
   const sheet = useRef<SheetHandle>(null);
 
-  const { bar, more } = splitForBottomBar(navItems(selectedChild?.id ?? null, Boolean(caregiver?.isProvider)));
+  const split = splitForBottomBar(navItems(selectedChild?.id ?? null, Boolean(caregiver?.isProvider)));
+  const bar = split.bar;
+  const more = [...split.more, SETTINGS_ITEM];
   const active = activeNavKey(pathname);
   const moreActive = more.some((item) => item.key === active);
 

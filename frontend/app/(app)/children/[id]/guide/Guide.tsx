@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ageLabel } from "@/lib/app-state";
 import { todayISO } from "@/lib/dates";
+import { prefersLessMotion } from "@/lib/preferences";
 import {
   ACT_EARLY,
   CALL_RIGHT_AWAY,
@@ -41,7 +42,7 @@ export function Guide({ child }: { child: Child }) {
   function select(i: number, scroll = false) {
     setIndex(i);
     if (scroll) {
-      const smooth = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const smooth = !prefersLessMotion();
       window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
     }
   }

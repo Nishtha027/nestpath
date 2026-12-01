@@ -14,6 +14,7 @@ import { parseVoiceCommand, VOICE_EXAMPLES, type VoiceIntent, type VoiceSection 
 import { searchAnswers } from "@/lib/questions";
 import { completedMonths } from "@/lib/guidance";
 import { todayISO } from "@/lib/dates";
+import { readPref, usePref } from "@/lib/preferences";
 import { Icon } from "../ui/Icon";
 
 // The browser's speech recognition (Chrome, Edge, Safari). Not in
@@ -63,7 +64,8 @@ const clock = (iso: string) => new Date(iso).toLocaleTimeString([], { hour: "num
 /** Says a short confirmation out loud after a spoken command, so a parent
  * holding the baby doesn't have to look at the screen. */
 function speak(text: string) {
-  if (!("speechSynthesis" in window)) return;
+  // Settings > Voice assistant > Read answers aloud.
+  if (!("speechSynthesis" in window) || readPref("voiceSpeak") === "off") return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text.replace(/\bml\b/g, "millilitres").replace(/\bmin\b/g, "minutes"));
   utterance.rate = 1.05;
@@ -79,6 +81,7 @@ export function VoiceAssistant() {
   const { caregiver } = useAuth();
   const { token, selectedChild } = useAppState();
   const [unit] = useVolumeUnit();
+  const [voiceButton] = usePref("voiceButton");
   const router = useRouter();
   const canListen = useSyncExternalStore(noSubscribe, () => recognitionClass() !== null, () => false);
 
@@ -361,6 +364,9 @@ export function VoiceAssistant() {
   }
 
   const title = listening ? "Listening..." : working ? "On it..." : result ? "Anything else?" : "Tell NestPath what happened";
+
+  // Settings > Voice assistant can hide the mic button.
+  if (voiceButton === "off") return null;
 
   return (
     <div className="print:hidden">
